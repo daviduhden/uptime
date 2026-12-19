@@ -25,11 +25,12 @@ jobs:
   release:
     name: Setup Upptime
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       actions: write # Setup CI dispatches the Graphs workflow
       contents: write # Upptime commits generated data and deploys Pages
       issues: write # Upptime opens and updates incident issues
-    env:  # zizmor: ignore[secrets-outside-env] Upptime forwards allowlisted repository secrets; environment scoping requires remote secret migration
+    env:  # zizmor: ignore[secrets-outside-env] Upptime allowlist; remote environment migration pending
       GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
     steps:
       - name: Create GitHub App token
