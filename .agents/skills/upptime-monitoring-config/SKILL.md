@@ -33,6 +33,7 @@ YAML parses; each site has a unique name/slug and appropriate URL or TCP host/po
 - A `tcp-ping` proves only that a connection opened, not that the application works.
 - Body regex syntax is JavaScript regex syntax; invalid patterns can fail a workflow.
 - `secrets: []` intentionally passes no contextual secrets; do not add `GH_PAT` to this list.
+- When an instance has no `$SECRET_NAME` endpoint or notification references, prefer an explicit `secrets: []` allowlist instead of relying on compatibility auto-detection.
 - Do not put credential literals in YAML, logs, examples, or URLs. Avoid real mutating HTTP checks.
 
 ## Example
