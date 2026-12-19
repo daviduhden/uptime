@@ -9,6 +9,8 @@ assignees: 'AnandChowdhary'
 
 <!-- If you have a question, you should use Discussions instead: https://github.com/orgs/upptime/discussions -->
 
+<!-- Do not report security vulnerabilities in public issues. Use Private Vulnerability Reporting instead: https://github.com/daviduhden/uptime/security/advisories/new -->
+
 **Describe the bug**
 A clear and concise description of what the bug is.
 

@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/daviduhden/uptime/security/advisories/new
+    about: Privately report a security vulnerability using GitHub Private Vulnerability Reporting
   - name: Feature requests and ideas
     url: https://github.com/orgs/upptime/discussions/new?category=ideas
     about: Suggest an idea for this project
