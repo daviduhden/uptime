@@ -32,6 +32,7 @@ Only names and locations are reported; each reference/allowlist relationship is 
 - `GITHUB_TOKEN` is constrained by workflow/repository settings; do not assume it can push, deploy, or manage Issues.
 - A GitHub App token requires matching repository access and permissions; verify job needs before changing scopes.
 - `secrets: []` passes no contextual secret values. Omitted allowlist can enable compatibility auto-detection per installed version; confirm exact behavior.
+- Use an explicit empty allowlist when a repository only needs public endpoint configuration and no notification or `$NAME` integration secret. Individual `toJson(secrets.NAME)` entries in generated workflows are generated from the allowlist, so reduce the allowlist in `.upptimerc.yml` rather than editing the workflow directly.
 - Secret masking is not a guarantee against transformed values or URLs in logs. Never echo secrets or enable shell tracing around credentials.
 
 ## Example
