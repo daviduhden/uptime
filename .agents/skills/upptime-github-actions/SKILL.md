@@ -31,7 +31,7 @@ Failure is tied to a specific log/config fact or marked as a hypothesis; generat
 
 - Setup workflow failures can relate to incorrect `owner`/`repo`, configuration syntax, token scope, or template sync; distinguish evidence.
 - Push failures may depend on GitHub App token, `GH_PAT`, or `GITHUB_TOKEN` configuration and repository settings; never reveal credentials.
-- Large `SECRETS_CONTEXT` environment lines are generated from configured secret allowlists; do not edit them manually.
+- Large `SECRETS_CONTEXT` environment lines are generated from configured secret allowlists; do not edit them manually. An explicit `secrets: []` should result in an empty context object, while `GH_PAT` remains a separate token input.
 - Avoid broadening job permissions to “fix” an unexplained failure. Keep action pins and identify supply-chain changes explicitly.
 
 ## Example
