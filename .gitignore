@@ -1,0 +1,11 @@
+# Local generated site output
+site/
+node_modules/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Local tool caches
+.nyc_output/
