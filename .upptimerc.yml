@@ -8,6 +8,10 @@ sites:
     url: https://uhden.dev
   - name: Cypherpunk Handbook
     url: https://handbook.uhden.dev
+  - name: smp.uhden.dev
+    url: https://smp.uhden.dev
+  - name: xftp.uhden.dev
+    url: https://xftp.uhden.dev
 
 status-website:
   cname: status.uhden.dev

@@ -1,6 +1,6 @@
 # Upptime repository guidance
 
-This repository is an Upptime **instance**, not the Upptime engine. It monitors `uhden.dev` and `handbook.uhden.dev`; its installed workflows identify the template and monitor action as Upptime v1.46.5. Treat `.upptimerc.yml` as the primary configuration source.
+This repository is an Upptime **instance**, not the Upptime engine. It monitors `uhden.dev`, `handbook.uhden.dev`, `smp.uhden.dev`, and `xftp.uhden.dev`; its installed workflows identify the template and monitor action as Upptime v1.46.5. Treat `.upptimerc.yml` as the primary configuration source.
 
 ## Source and generated files
 
