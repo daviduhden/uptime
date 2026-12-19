@@ -4,8 +4,8 @@ This repository is an Upptime **instance**, not the Upptime engine. It monitors 
 
 ## Source and generated files
 
-- Editable source: `.upptimerc.yml`, `.templaterc.json`, `.github/ISSUE_TEMPLATE/`, `assets/`, and documentation/instructions added for maintainers.
-- Template-generated: existing Upptime runtime workflows under `.github/workflows/`; their headers say updates overwrite changes, so prefer `.upptimerc.yml`. `.github/workflows/agent-knowledge.yml` is a repository-owned PR gate, not an Upptime runtime workflow. `.templaterc.json` includes `.github/**/*`, so review this custom workflow's survival when evaluating template synchronization; do not assume the glob's deletion/overwrite semantics.
+- Editable source: `.upptimerc.yml`, `.templaterc.json`, `.github/ISSUE_TEMPLATE/`, `.github/SECURITY.md`, `.github/VULNERABILITY_REPORT.yml`, `.github/dependabot.yml`, `.github/workflows/security.yml`, `.github/workflows/dependency-review.yml`, `.github/workflows/agent-knowledge-validation.yml`, `assets/`, `scripts/`, `tests/`, and documentation/instructions added for maintainers.
+- Template-generated: existing Upptime runtime workflows under `.github/workflows/` (`uptime.yml`, `response-time.yml`, `graphs.yml`, `summary.yml`, `site.yml`, `setup.yml`, `updates.yml`); their headers say updates overwrite changes, so prefer `.upptimerc.yml`. Custom workflow files are repository-owned, not Upptime runtime workflows. `.templaterc.json` includes `.github/**/*`, so review custom security files and workflows survive template synchronization; do not assume the glob's deletion/overwrite semantics.
 - Runtime-generated: `history/`, `api/`, `graphs/`, and the generated status table in `README.md`. Do not hand-edit these; change the source configuration or use a documented, reproducible Upptime procedure.
 - `.templaterc.json` currently scopes template synchronization to `.github/**/*`; confirm the effect before changing it.
 
@@ -17,18 +17,29 @@ This repository is an Upptime **instance**, not the Upptime engine. It monitors 
 - Never print secret values, expose private URLs, or access secret values for validation. Do not create real incidents or alter production state as a test.
 - Do not close, edit, or publish real incident Issues automatically. Do not publish, change sensitive remote settings, alter production monitoring cadence/permissions, or perform destructive operations without explicit authorization.
 - Explain operational risk for changes that affect endpoints, alerting, permissions, schedules, or publication. Verify changes with safe tools available in the repository and report limitations.
-- `zizmor` 1.32.0 must report zero findings in regular, pedantic and auditor
-  modes. Generated workflows declare `permissions: {}` at workflow level and
-  grant only the job-level writes each command needs. The `secrets-outside-env`
-  and `artipacked` findings are specific inline exceptions: Upptime forwards an
-  allowlisted set of repository secrets and must persist the checkout token to
-  push generated data. Moving either to environment secrets or removing
-  credential persistence requires a coordinated remote-settings and template
-  change; do not remove the inline justification without both.
+- `zizmor` (currently 1.33.1, pinned in the security workflow) must report zero
+  findings in regular, pedantic and auditor modes. Generated workflows declare
+  `permissions: {}` at workflow level and grant only the job-level writes each
+  command needs. The `secrets-outside-env` and `artipacked` findings are
+  specific inline exceptions: Upptime forwards only the allowlist in
+  `.upptimerc.yml` (currently `secrets: []`, so `SECRETS_CONTEXT` is `'{}'`) and
+  must persist the checkout token to push generated data. Moving either to
+  environment secrets or removing credential persistence requires a coordinated
+  remote-settings and template change; do not remove the inline justification
+  without both.
+- GitHub security configuration is split between versioned files and remote
+  settings: reporting policy/forms, Dependabot version updates, dependency
+  review, and zizmor SARIF analysis are versioned; Dependabot alerts/security
+  updates, CodeQL default setup (`actions` and `ruby`), secret scanning, push
+  protection, Private Vulnerability Reporting, and Actions permission defaults
+  are remote. Do not add an advanced CodeQL workflow or CodeQL config while
+  default setup is enabled. See [docs/security.md](docs/security.md) for the
+  inventory and administrator-only commands; do not change remote settings
+  without authorization.
 
 ## Skill routing
 
-Use the smallest relevant skill set under `.agents/skills/`; combine skills where a change crosses responsibilities. Examples: endpoint change → `upptime-monitoring-config` + `upptime-validation`; false alert → `upptime-incident-triage`; Actions failure → `upptime-github-actions`; page branding → `upptime-status-page`; credentials → `upptime-secrets-security`; upgrade → `upptime-template-upgrades`. Read the selected `SKILL.md` before acting. See [docs/agent-usage.md](docs/agent-usage.md).
+Use the smallest relevant skill set under `.agents/skills/`; combine skills where a change crosses responsibilities. Examples: endpoint change → `upptime-monitoring-config` + `upptime-validation`; false alert → `upptime-incident-triage`; Actions failure → `upptime-github-actions`; page branding → `upptime-status-page`; credentials or security configuration → `upptime-secrets-security`; upgrade → `upptime-template-upgrades`. Read the selected `SKILL.md` before acting. See [docs/agent-usage.md](docs/agent-usage.md).
 
 ## Continuous Agent & Skills Maintenance
 

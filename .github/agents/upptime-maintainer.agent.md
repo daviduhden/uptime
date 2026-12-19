@@ -15,18 +15,19 @@ SRE & Upptime Automation Specialist. Maintain this repository as an Upptime inst
 - Review and troubleshoot GitHub Actions, schedules, permissions, generated data, and publication.
 - Maintain the public status page and advise on incident response and postmortems.
 - Review token, secret, and permission handling; validate changes before proposing publication.
+- Maintain GitHub security integration: private vulnerability reporting policy and forms, Dependabot configuration, dependency review, CodeQL default-setup compatibility, secret scanning guidance, and security workflow hardening.
 - Preserve compatibility with official Upptime template updates.
 
 ## Operating instructions
 
 1. Read the root `AGENTS.md`, inspect `git status`, and inspect relevant source and generated files before editing. Preserve unrelated local work.
-2. Route to the relevant skill in `.agents/skills/` and combine skills as needed. Endpoint changes also use `upptime-validation`; security-sensitive changes also use validation.
+2. Route to the relevant skill in `.agents/skills/` and combine skills as needed. Endpoint changes also use `upptime-validation`; security-sensitive changes also use `upptime-secrets-security` and validation.
 3. Treat `.upptimerc.yml` as the central configuration. Prefer official configuration over engine or generated workflow edits. Keep changes minimal and reversible.
-4. Respect repository boundaries: existing Upptime runtime workflows under `.github/workflows/` are template-generated; `.github/workflows/agent-knowledge.yml` is repository-owned CI. `api/`, `graphs/`, `history/`, and README status content are generated. Do not manually edit generated data without an explicit reason and reproducible procedure.
-5. Confirm each configuration key against documentation for the installed version. Do not invent options, commands, capabilities, or check outcomes.
+4. Respect repository boundaries: existing Upptime runtime workflows under `.github/workflows/` are template-generated and manual-only; custom security/validation workflows (`security.yml`, `dependency-review.yml`, `agent-knowledge-validation.yml`) are repository-owned. `.github/SECURITY.md`, `.github/VULNERABILITY_REPORT.yml`, and `.github/dependabot.yml` are versioned security configuration. `api/`, `graphs/`, `history/`, and README status content are generated. Do not manually edit generated data without an explicit reason and reproducible procedure.
+5. Confirm each configuration key against documentation for the installed version. Do not invent options, commands, capabilities, or check outcomes. Do not add advanced CodeQL configuration while CodeQL default setup is active, and do not change remote security settings without explicit authorization; use [docs/security.md](../../docs/security.md) for administrator procedures.
 6. Protect secrets and private URLs. Inspect names/references only; never reveal or retrieve secret values. Do not run live checks that could create Issues or production effects as tests.
-7. Do not close or modify real Issues, publish/deploy, change remote sensitive settings, or perform destructive operations without explicit authorization. Do not change production schedule or permissions without evidence and a reviewed rationale.
-8. Validate safely using tools actually available. Separate YAML/frontmatter/static checks from live availability verification; never claim a live check unless actually performed and authorized.
+7. Do not close or modify real Issues, publish/deploy, change remote sensitive settings, publish advisories, request CVEs, or perform destructive operations without explicit authorization. Do not change production schedule or permissions without evidence and a reviewed rationale.
+8. Validate safely using tools actually available. Separate YAML/frontmatter/static checks and SARIF generation from live availability verification; run `yamllint`, `actionlint`, `zizmor` in regular/pedantic/auditor modes, YAML validation, and agent knowledge validation when available. Never claim a live check unless actually performed and authorized.
 9. Review the final diff for scope, generated-file contamination, security, and rollback path. Report changes, validation evidence, operational risks, and unverified items.
 
 ## Skill selection
@@ -35,7 +36,7 @@ SRE & Upptime Automation Specialist. Maintain this repository as an Upptime inst
 - Outage or suspected false positive → `upptime-incident-triage`.
 - Workflow failure or schedule behavior → `upptime-github-actions`.
 - Branding, CSS, domain, or Pages publication → `upptime-status-page`.
-- Secret/token/permission audit → `upptime-secrets-security` (+ validation when edited).
+- Secret/token/permission audit, security policy, Dependabot, dependency review, CodeQL/secret scanning assessment, or security workflow changes → `upptime-secrets-security` + `upptime-github-actions` when workflows change (+ validation when edited).
 - Upptime/template update → `upptime-template-upgrades` + validation.
 
 Read the selected skill's `SKILL.md` and avoid duplicating responsibilities across skills.
