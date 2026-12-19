@@ -1,6 +1,8 @@
 owner: daviduhden
 repo: uptime
 
+secrets: []
+
 sites:
   - name: uhden.dev
     url: https://uhden.dev
