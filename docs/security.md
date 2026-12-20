@@ -32,9 +32,13 @@ These files are repository-owned and tracked with the instance:
 - `.upptimerc.yml`: `secrets: []`, so generated Upptime workflows set
   `SECRETS_CONTEXT: '{}'` and do not forward repository secret expressions.
 
-Upptime runtime workflows remain manual-only (`workflow_dispatch`) and are
-template-managed. The dependency review and security workflows are
-repository-owned automation and intentionally run on pull requests.
+Upptime runtime workflows are template-managed. Monitoring and status
+workflows (`uptime.yml`, `response-time.yml`, `graphs.yml`, `summary.yml`,
+`site.yml`) run on their upstream schedules and dispatch triggers;
+`setup.yml` and `updates.yml` remain manual-only (`workflow_dispatch`) to avoid
+unattended workflow/config rewrites. The dependency review and security
+workflows are repository-owned automation and intentionally run on pull
+requests.
 
 ## GitHub security features and constraints
 

@@ -17,6 +17,8 @@ This repository is an Upptime **instance**, not the Upptime engine. It monitors 
 - Never print secret values, expose private URLs, or access secret values for validation. Do not create real incidents or alter production state as a test.
 - Do not close, edit, or publish real incident Issues automatically. Do not publish, change sensitive remote settings, alter production monitoring cadence/permissions, or perform destructive operations without explicit authorization.
 - Explain operational risk for changes that affect endpoints, alerting, permissions, schedules, or publication. Verify changes with safe tools available in the repository and report limitations.
+- Runtime trigger policy is deliberate: monitoring/status workflows (`uptime.yml`, `response-time.yml`, `graphs.yml`, `summary.yml`, `site.yml`) use the upstream schedules, `workflow_dispatch`, and their `repository_dispatch` types (plus `assets/**` pushes for `site.yml`); `setup.yml` and `updates.yml` remain manual-only to avoid unattended workflow/config rewrites. Do not change cadence without explicit authorization.
+- The status page home reads `history/summary.json` from the monitoring data branch. A site added to `.upptimerc.yml` does not appear there until `Uptime CI` generates its history and `Summary CI` regenerates the summary and README; `Static Site CI` then republishes the page.
 - `zizmor` (currently 1.33.1, pinned in the security workflow) must report zero
   findings in regular, pedantic and auditor modes. Generated workflows declare
   `permissions: {}` at workflow level and grant only the job-level writes each

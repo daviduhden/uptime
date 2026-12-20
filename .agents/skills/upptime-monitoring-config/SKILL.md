@@ -17,7 +17,7 @@ Need the intended service name, endpoint (or secret name), protocol/check type, 
 
 1. Inspect `.upptimerc.yml`, `git status`, current site slugs/names/URLs, workflows, and installed version markers.
 2. Confirm syntax and feature support against official Upptime configuration docs for this version. Current docs support HTTP `method`, `headers`, `body`, `expectedStatusCodes`, body status rules, TCP `check: tcp-ping` with `port`, and TCP `check: tcp` body rules. TCP checks do not imply TLS.
-3. Check duplicates by URL/name/slug and existing history/API/graph naming implications. Do not rename a service casually: generated history/graph paths are keyed by slug.
+3. Check duplicates by URL/name/slug and existing history/API/graph naming implications. Do not rename a service casually: generated history/graph paths are keyed by slug. Adding a site does not populate the status page by itself because the home page reads `history/summary.json`; after an authorized change, `Uptime CI` must create its history, `Response Time CI`/`Graphs CI` create API and graph data, `Summary CI` regenerate summary/README, and `Static Site CI` republish.
 4. For HTTP, select a meaningful path and expected status behavior; configure headers/body only as required. Avoid sending mutating requests to production unless explicitly authorized.
 5. For TCP, require a host and valid port. Distinguish connection-only `tcp-ping` from application/banner checks using `tcp` and supported body rules.
 6. For secret substitutions, use `$SECRET_NAME` and ensure the top-level `secrets` allowlist contains it when explicit allowlisting is configured. Do not access or print secret values. Treat URLs as public unless safely sourced from a secret.
