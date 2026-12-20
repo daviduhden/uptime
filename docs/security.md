@@ -25,7 +25,7 @@ These files are repository-owned and tracked with the instance:
   enforcement and OpenSSF scorecard lookups are disabled because the project
   has no license policy and should not add unnecessary external lookups.
 - `.github/workflows/security.yml`: runs zizmor on pull requests, pushes to
-  `master`, a weekly schedule, and manual dispatch, uploading SARIF to code
+  `main`, a weekly schedule, and manual dispatch, uploading SARIF to code
   scanning with category `zizmor`. It also runs native Perl and Ruby syntax
   checks for scripts that CodeQL does not analyze (Perl); the syntax job skips
   fork pull requests because `perl -c` can execute `BEGIN` blocks.
@@ -140,8 +140,8 @@ third-party action (`upptime/*`, `peaceiris/actions-gh-pages`,
 
 ### Branch protection or repository rulesets
 
-The default branch is `master`. The repository is maintained by a single owner
-and Upptime workflows push generated data to `master`, so do not require
+The default branch is `main`. The repository is maintained by a single owner
+and Upptime workflows push generated data to `main`, so do not require
 approving reviews from another person or block the maintainer's legitimate
 publishing path. A minimal ruleset can block deletion and non-fast-forward
 updates while allowing the repository admin role to bypass it:

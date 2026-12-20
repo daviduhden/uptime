@@ -35,7 +35,7 @@ Only names and locations are reported; each reference/allowlist relationship is 
 - `secrets: []` passes no contextual secret values. Omitted allowlist can enable compatibility auto-detection per installed version; confirm exact behavior.
 - After setting `secrets: []`, regenerate Upptime workflows rather than preserving a compatibility-generated `SECRETS_CONTEXT` block. The generated block should contain no secret expressions.
 - Secret masking is not a guarantee against transformed values or URLs in logs. Never echo secrets or enable shell tracing around credentials.
-- Private vulnerability reports and advisories must stay private until coordinated publication; never put vulnerability details, exploit steps, or alert values in public issues, PRs, CI logs, or docs. This repository has no release tags, so advisories reference commits on `master`; do not publish advisories or request CVEs without authorization.
+- Private vulnerability reports and advisories must stay private until coordinated publication; never put vulnerability details, exploit steps, or alert values in public issues, PRs, CI logs, or docs. This repository has no release tags, so advisories reference commits on `main`; do not publish advisories or request CVEs without authorization.
 - `.github/workflows/security.yml` runs zizmor with SARIF upload (category `zizmor`) and native Perl/Ruby syntax checks; its only write permission is job-scoped `security-events: write` with an explanatory comment, and the syntax job skips fork PRs because `perl -c` can execute `BEGIN` blocks. `.github/workflows/dependency-review.yml` uses read-only `contents` and disables license/OpenSSF scorecard checks. Keep action pins immutable and comments on the same line for Dependabot updates.
 
 ## Example

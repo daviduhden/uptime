@@ -4,12 +4,12 @@ This repository is the Upptime instance for `uhden.dev`, `handbook.uhden.dev`,
 `smp.uhden.dev`, and `xftp.uhden.dev` (`daviduhden/uptime`). It contains monitoring configuration, GitHub Actions
 workflows, local validation scripts, and generated status data. The repository
 does not publish tagged releases or release artifacts; security fixes are
-applied to the default branch, `master`.
+applied to the default branch, `main`.
 
 ## Supported Versions
 
 This project does not publish versioned releases or maintain release branches.
-Security fixes are made on the default branch, `master`. No older branches or
+Security fixes are made on the default branch, `main`. No older branches or
 tags receive separate security updates. Generated data in `history/`, `api/`,
 `graphs/`, and the generated README status table is refreshed by Upptime and is
 not separately supported.
@@ -94,13 +94,13 @@ Maintainer handling process:
    keeping sensitive details out of public issues, comments, logs, and
    documentation.
 3. Validate the fix locally with the available checks and review the complete
-   diff before merging to `master`.
+   diff before merging to `main`.
 4. Publish the security advisory when the fix is ready. Request a CVE identifier
    through GitHub's advisory workflow when the issue warrants one and a CVE has
    not already been assigned.
 5. Keep the advisory, fix commit, and any release or changelog notes consistent.
    Because this repository has no tagged releases, identify affected and fixed
-   commits on `master` rather than inventing version numbers.
+   commits on `main` rather than inventing version numbers.
 
 Maintainers must not publish advisories, request CVE identifiers, or disclose
 sensitive details without authorization.
