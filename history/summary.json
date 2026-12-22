@@ -4,17 +4,17 @@
     "url": "https://uhden.dev",
     "icon": "https://icons.duckduckgo.com/ip3/uhden.dev.ico",
     "slug": "uhden-dev",
-    "status": "down",
-    "uptime": "60.58%",
-    "uptimeDay": "99.06%",
-    "uptimeWeek": "99.87%",
+    "status": "up",
+    "uptime": "60.56%",
+    "uptimeDay": "94.95%",
+    "uptimeWeek": "99.28%",
     "uptimeMonth": "54.49%",
-    "uptimeYear": "60.58%",
-    "time": 1205,
-    "timeDay": 391,
-    "timeWeek": 438,
-    "timeMonth": 379,
-    "timeYear": 1205,
+    "uptimeYear": "60.56%",
+    "time": 1271,
+    "timeDay": 2401,
+    "timeWeek": 1934,
+    "timeMonth": 1243,
+    "timeYear": 1271,
     "dailyMinutesDown": {
       "2026-09-17": 18,
       "2026-09-19": 1141,
@@ -74,7 +74,7 @@
       "2026-11-08": 1440,
       "2026-11-07": 1440,
       "2026-11-06": 431,
-      "2026-12-22": 13
+      "2026-12-22": 72
     }
   },
   {
