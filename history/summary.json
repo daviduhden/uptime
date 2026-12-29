@@ -5,11 +5,11 @@
     "icon": "https://icons.duckduckgo.com/ip3/uhden.dev.ico",
     "slug": "uhden-dev",
     "status": "up",
-    "uptime": "62.82%",
+    "uptime": "62.94%",
     "uptimeDay": "100.00%",
     "uptimeWeek": "98.13%",
-    "uptimeMonth": "74.71%",
-    "uptimeYear": "62.82%",
+    "uptimeMonth": "75.79%",
+    "uptimeYear": "62.94%",
     "time": 1190,
     "timeDay": 329,
     "timeWeek": 997,
@@ -83,9 +83,9 @@
     "url": "https://handbook.uhden.dev",
     "icon": "https://icons.duckduckgo.com/ip3/handbook.uhden.dev.ico",
     "slug": "cypherpunk-handbook",
-    "status": "up",
+    "status": "down",
     "uptime": "98.89%",
-    "uptimeDay": "100.00%",
+    "uptimeDay": "99.99%",
     "uptimeWeek": "99.84%",
     "uptimeMonth": "99.96%",
     "uptimeYear": "98.89%",
@@ -106,7 +106,8 @@
       "2026-11-03": 12,
       "2026-11-06": 12,
       "2026-11-07": 12,
-      "2026-12-24": 16
+      "2026-12-24": 16,
+      "2026-12-29": 0
     }
   },
   {
