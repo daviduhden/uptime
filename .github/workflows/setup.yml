@@ -24,6 +24,7 @@ concurrency:
 jobs:
   release:
     name: Setup Upptime
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -51,7 +52,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:  # zizmor: ignore[artipacked] required for Upptime git push
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: refs/heads/main
           token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
       - name: Update response time
         uses: upptime/uptime-monitor@74f0683383384927e064d76a5f21f340d6af36fc # v1.46.5
@@ -69,18 +70,21 @@ jobs:
           GH_PAT: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
       - name: Generate graphs
         id: dispatch_graphs
-        uses: benc-uk/workflow-dispatch@d004979be141727c7a17c28f603e2facc40d0855 # v1.3.3
-        continue-on-error: true
-        with:
-          workflow: Graphs CI
-          token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
+        env:
+          GH_TOKEN: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
+        shell: bash
+        run: |
+          if ! gh workflow run graphs.yml --ref main; then
+            echo "::warning::Graph dispatch failed, generating graphs in this job"
+            echo "fallback=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Setup Node.js for direct graph generation
-        if: steps.dispatch_graphs.outcome == 'failure'
+        if: steps.dispatch_graphs.outputs.fallback == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
       - name: Generate graphs directly if dispatch fails
-        if: steps.dispatch_graphs.outcome == 'failure'
+        if: steps.dispatch_graphs.outputs.fallback == 'true'
         uses: upptime/uptime-monitor@74f0683383384927e064d76a5f21f340d6af36fc # v1.46.5
         with:
           command: "graphs"

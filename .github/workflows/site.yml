@@ -18,6 +18,7 @@ name: Static Site CI
 permissions: {}
 on:
   push:
+    branches: [main]
     paths:
       - "assets/**"
   schedule:
@@ -35,7 +36,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write # Upptime commits generated data and deploys Pages
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    if: github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[skip ci]')
     env:  # zizmor: ignore[secrets-outside-env] Upptime allowlist; remote environment migration pending
       GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
     steps:
@@ -54,7 +55,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:  # zizmor: ignore[artipacked] required for Upptime git push
-          ref: ${{ github.head_ref || github.ref_name }}
+          ref: ${{ github.sha }}
           token: ${{ steps.app_token.outputs.token || secrets.GH_PAT || github.token }}
       - name: Generate site
         uses: upptime/uptime-monitor@74f0683383384927e064d76a5f21f340d6af36fc # v1.46.5

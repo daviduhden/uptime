@@ -34,7 +34,15 @@ These files are repository-owned and tracked with the instance:
 
 Upptime runtime workflows are template-managed. Monitoring and status
 workflows (`uptime.yml`, `response-time.yml`, `graphs.yml`, `summary.yml`,
-`site.yml`) run on their upstream schedules and dispatch triggers;
+`site.yml`) retain their upstream schedules and dispatch triggers.
+The site job only runs on `refs/heads/main` and checks out the commit
+that triggered it. Pushes must also change `assets/**`. Keep these local
+restrictions when updating the template. The security workflow checks them
+without deploying or reading credentials. Manual setup also publishes Pages,
+so its job and checkout are restricted to `main`. Setup requests graph
+generation through the runner's GitHub CLI and runs the graph generator
+directly if dispatch fails.
+
 `setup.yml` and `updates.yml` remain manual-only (`workflow_dispatch`) to avoid
 unattended workflow/config rewrites. The dependency review and security
 workflows are repository-owned automation and intentionally run on pull
@@ -139,7 +147,7 @@ gh api --method PUT repos/daviduhden/uptime/actions/permissions/fork-pr-contribu
 
 A tighter action allowlist can be configured after verifying every current
 third-party action (`upptime/*`, `peaceiris/actions-gh-pages`,
-`benc-uk/workflow-dispatch`, `zizmorcore/zizmor-action`, and
+`zizmorcore/zizmor-action`, and
 `actions/dependency-review-action`) remains permitted.
 
 ### Branch protection or repository rulesets

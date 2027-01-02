@@ -54,3 +54,5 @@ jobs:
           perl -c tests/agent_knowledge_validator/test_validator.pl
       - name: Check Ruby syntax
         run: ruby -c scripts/validate-upptime-yaml.rb
+      - name: Check generated workflow policy
+        run: ruby tests/workflow-policy.rb
